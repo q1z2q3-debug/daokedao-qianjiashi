@@ -256,7 +256,7 @@ MULU_JS = r"""
       var ok=(!kind||tr.getAttribute('data-kind')===kind)&&(!sec||tr.getAttribute('data-sec').indexOf(sec)===0);
       if(ok&&toks.length){
         var hay=[tr.getAttribute('data-py'),norm(tr.getAttribute('data-ac')),
-                 norm(tr.getAttribute('data-sec')),norm(tr._txt)].join(' ');
+                 norm(tr.getAttribute('data-sec')),norm(tr.getAttribute('data-poem')),norm(tr._txt)].join(' ');
         ok=toks.every(function(t){
           var digits=t.replace(/[^0-9]/g,'');
           if(/^第?\d+课?$/.test(t)) return digits?no===parseInt(digits,10):true;
@@ -342,7 +342,7 @@ def mulu_html(lessons):
         py = " ".join(y for _, line in [py_line(x) for x in d["lines"]] for y in line)
         rows.append(
             f'<tr data-no="{d["no"]}" data-kind="qijue" data-sec="{d["sec"]}" '
-            f'data-ac="{d["author"]}" data-py="{py}" data-t="{d["title"]}">'
+            f'data-ac="{d["author"]}" data-poem="{poem}" data-py="{py}" data-t="{d["title"]}">'
             f'<td class="c-no">{d["no"]:03d}</td>'
             f'<td class="c-title"><a href="lesson{d["no"]:03d}.html">{d["title"]}</a></td>'
             f'<td class="c-sec">{d["sec"]}</td>'
