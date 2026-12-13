@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>目录 · 润泽说 道可道之千家诗</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="theme.css">
+<style>
+.booktitle{letter-spacing:.2em}
+:root{--ink:#3A342C;--ink2:#5d544a;--mute:#8b8377;--red:#9b2d20;--line:#e0d6c4;--paper:#fffdf7}
+.verse{margin:20px 0 6px;padding:18px 6px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.verse .ln{display:flex;flex-wrap:wrap;justify-content:center;margin:2px 0;line-height:1}
+.ch{display:inline-block;text-align:center;margin:6px 7px 12px;min-width:1.15em}
+.ch i{display:block;font-style:normal;font-family:"RunzePinyin","Andika",Georgia,serif;font-size:13px;color:#6b4b30;letter-spacing:.01em;line-height:1.5}
+.ch b{display:block;font-weight:400;font-family:"RunzeKai",KaiTi,"Kaiti SC",serif;font-size:42px;color:#26221d;line-height:1.12}
+.pu{display:inline-block;font-family:"RunzeKai",serif;font-size:32px;color:#8b8377;margin:0 1px;vertical-align:bottom}
+.pu i{display:block;font-size:13px;line-height:1.5;color:transparent}
+@media(max-width:520px){.ch b{font-size:33px}.ch i{font-size:11.5px}.ch{margin:4px 5px 9px}.pu{font-size:25px}}
+.notes{list-style:none;padding:0;margin:16px 0 0}
+.notes li{margin:0 0 15px;padding-left:14px;border-left:2px solid #e7ddcd}
+.notes li b{font-family:"RunzeKai",serif;font-size:21px;color:#a6362c;letter-spacing:.03em}
+.notes li p{margin:6px 0 0;font-size:15px;line-height:2;color:var(--ink)}
+.kid{margin:18px 0 0}
+.kid h2{font-size:16px;letter-spacing:.1em;margin:18px 0 6px;color:#3b352d}
+.kid p{font-size:15px;line-height:1.95;color:var(--ink)}
+.kid ol{margin:4px 0 0 1.2em;padding:0}
+.kid ol li{margin:4px 0;font-size:15px;line-height:1.9;color:var(--ink2)}
+.kid ol.zi li b{font-family:"RunzeKai",serif;font-size:20px;color:#a6362c;margin-right:8px}
+.shufa-svg{width:100%;height:auto;border:1px solid #e3ddd0;border-radius:4px;display:block;background:#f4ecda;margin-top:8px}
+.hero{width:100%;height:auto;display:block;border:1px solid #e3ddd0;border-radius:4px;margin:16px 0 4px}
+.figcap{font-size:12.5px;color:var(--mute);margin:0 0 4px}
+.audio{margin:16px 0 6px;padding:12px 14px;border:1px solid #e3ddd0;background:#fffdf7;border-radius:4px}
+.audio h3{margin:0 0 2px;font-size:17px;letter-spacing:.08em;color:#3b352d}
+.audio p{margin:2px 0 8px;font-size:12.5px;color:var(--mute)}
+.audio audio{width:100%;height:38px}
+h2.sect{font-size:17px;letter-spacing:.14em;margin:26px 0 4px;padding-top:14px;border-top:1px solid var(--line);color:#3b352d}
+table.mtab{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 10px}
+table.mtab th{font-weight:400;color:var(--mute);text-align:left;padding:8px 6px;border-bottom:1px solid #d9cdb8;white-space:nowrap;font-size:12.5px;letter-spacing:.08em}
+table.mtab td{padding:10px 6px;border-bottom:1px solid #ece3d4;vertical-align:top}
+table.mtab td.c-no{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtab td.c-title{width:38%}
+table.mtab td.c-title a{color:var(--ink);text-decoration:none}
+table.mtab td.c-title a:hover{color:var(--red)}
+table.mtab td.c-sec{white-space:nowrap;color:var(--mute);font-size:12.5px}
+table.mtab td.c-sur{color:var(--ink2);font-size:13px}
+@media(max-width:560px){
+ table.mtab{display:block;font-size:13px}
+ table.mtab thead{display:none}
+ table.mtab tbody,table.mtab tr{display:block;width:100%}
+ table.mtab tr{padding:10px 0 9px;border-bottom:1px solid #ece3d4}
+ table.mtab td{display:block;width:auto;border:0;padding:0 0 3px}
+ table.mtab td.c-no{font-size:11px}
+ table.mtab td.c-title{font-size:15.5px;line-height:1.5}
+ table.mtab td.c-sec{font-size:11.5px}
+ table.mtab td.c-sur{font-size:12.5px;color:#6f6658}
+}
+.qbar{position:sticky;top:0;z-index:9;margin:20px 0 14px;padding:12px 0 10px;background:#F7F4EE;box-shadow:0 12px 12px -12px rgba(58,52,44,.28)}
+.qin{width:100%;box-sizing:border-box;padding:11px 13px;font:15px/1.4 system-ui,-apple-system,"PingFang SC",sans-serif;color:var(--ink);background:#fffdf7;border:1px solid #d9cdb8;border-radius:3px;outline:none}
+.qin:focus{border-color:var(--red)}
+.qchips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0}
+.qchip{padding:5px 11px;font:13px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;color:#6b6355;background:#fffdf7;border:1px solid #ddd2bf;border-radius:14px;cursor:pointer;text-decoration:none}
+.qchip.on{color:#fff;background:var(--red);border-color:var(--red)}
+.qlink{color:var(--red);border-style:dashed}
+.qstat{display:flex;justify-content:space-between;margin:9px 2px 0;font:12.5px/1.6 system-ui,sans-serif;color:var(--mute)}
+.qclear{color:var(--red);cursor:pointer}
+.empty{display:none;margin:18px 0;padding:14px;border:1px dashed #ddd2bf;border-radius:3px;font-size:13.5px;color:var(--mute);text-align:center}
+mark{background:#f6e3a1;color:inherit;padding:0 1px;border-radius:2px}
+.apk{margin:22px 0 6px;padding:16px 18px;border:1px solid #e0d6c4;background:#fffdf7;border-radius:4px}
+.apk h2{margin:0 0 6px;font-size:19px;letter-spacing:.1em}
+.apk p{margin:0 0 10px;font-size:14px;color:#5d544a;line-height:1.9}
+.apkbtn{display:inline-block;padding:9px 16px;border:1px solid var(--red);border-radius:3px;color:var(--red);font-size:14px;letter-spacing:.06em}
+</style>
+</head>
+<body><div class="page">
+<div class="top"><span>润泽说 道可道之千家诗</span><span>目录</span></div>
+<h1>目 录</h1>
+<div class="byline">卷一 七绝 · 已刊 6 课</div>
+
+<div class="qbar">
+  <input id="q" type="search" class="qin" placeholder="查诗题、诗人、诗句或课号：春 ／ 朱熹 ／ 12 ／ 第12课" autocomplete="off" aria-label="查询目录">
+  <div class="qchips">
+    <button class="qchip on" data-kind="">全部</button>
+    <a class="qchip qlink" href="index.html">卷首</a>
+  </div>
+  <div class="qstat"><span id="cnt">命中 6 课</span><span id="qclear" class="qclear">清空</span></div>
+</div>
+
+<table class="mtab">
+<thead><tr><th>课</th><th>诗题</th><th>卷</th><th>首句</th></tr></thead>
+<tbody id="mtb"><tr data-no="1" data-kind="qijue" data-sec="卷一 七绝（一）" data-ac="程颢" data-py="yún dàn fēng qīng jìn wǔ tiān bàng huā suí liǔ guò qián chuān shí rén bù shí yú xīn lè jiāng wèi tōu xián xué shào nián" data-t="春日偶成"><td class="c-no">001</td><td class="c-title"><a href="lesson001.html">春日偶成</a></td><td class="c-sec">卷一 七绝（一）</td><td class="c-sur">云淡风轻近午天，傍花随柳过前…</td></tr>
+<tr data-no="2" data-kind="qijue" data-sec="卷一 七绝（一）" data-ac="朱熹" data-py="shèng rì xún fāng sì shuǐ bīn wú biān guāng jǐng yī yì xīn děng xián shí dé dōng fēng miàn wàn zǐ qiān hóng zǒng shì chūn" data-t="春日"><td class="c-no">002</td><td class="c-title"><a href="lesson002.html">春日</a></td><td class="c-sec">卷一 七绝（一）</td><td class="c-sur">胜日寻芳泗水滨，无边光景一时…</td></tr>
+<tr data-no="3" data-kind="qijue" data-sec="卷一 七绝（一）" data-ac="苏轼" data-py="chūn xiāo yí kè zhí qiān jīn huā yǒu qīng xiāng yuè yǒu yīn gē guǎn lóu tái shēng xì xì qiū qiān yuàn luò yè chén chén" data-t="春宵"><td class="c-no">003</td><td class="c-title"><a href="lesson003.html">春宵</a></td><td class="c-sec">卷一 七绝（一）</td><td class="c-sur">春宵一刻值千金，花有清香月有…</td></tr>
+<tr data-no="4" data-kind="qijue" data-sec="卷一 七绝（一）" data-ac="杨巨源" data-py="shī jiā qīng jǐng zài xīn chūn lǜ liǔ cái huáng bàn wèi yún ruò dài shàng lín huā shì jǐn chū mén jù shì kàn kān rén" data-t="城东早春"><td class="c-no">004</td><td class="c-title"><a href="lesson004.html">城东早春</a></td><td class="c-sec">卷一 七绝（一）</td><td class="c-sur">诗家清景在新春，绿柳才黄半未…</td></tr>
+<tr data-no="5" data-kind="qijue" data-sec="卷一 七绝（一）" data-ac="王安石" data-py="jīn lú xiāng jìn lòu shēng cán jiǎn jiǎn qīng fēng zhèn zhèn hán chūn sè nǎo rén mián bù dé yuè yí huā yǐng shàng lán gān" data-t="春夜"><td class="c-no">005</td><td class="c-title"><a href="lesson005.html">春夜</a></td><td class="c-sec">卷一 七绝（一）</td><td class="c-sur">金炉香烬漏声残，剪剪轻风阵阵…</td></tr>
+<tr data-no="6" data-kind="qijue" data-sec="卷一 七绝（一）" data-ac="韩愈" data-py="tiān jiē xiǎo yǔ rùn rú sū cǎo sè yáo kàn jìn què wú zuì shì yī nián yì hǎo chù jué shèng yān liǔ mǎn huáng dū" data-t="初春小雨"><td class="c-no">006</td><td class="c-title"><a href="lesson006.html">初春小雨</a></td><td class="c-sec">卷一 七绝（一）</td><td class="c-sur">天街小雨润如酥，草色遥看近却…</td></tr></tbody>
+</table>
+<p id="empty" class="empty">没有对上的课。可只打一个字，或换课号（12 ／ 第12课）。</p>
+<footer><span>润泽说 道可道之千家诗</span><span><a href="index.html" style="color:#9b2d20">卷首</a></span></footer>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'), cnt=document.getElementById('cnt'),
+      clear=document.getElementById('qclear'), empty=document.getElementById('empty'),
+      tb=document.getElementById('mtb');
+  var rows=[].slice.call(tb.querySelectorAll('tr'));
+  rows.forEach(function(tr){ tr._t=tr.querySelector('.c-title'); tr._txt=tr.getAttribute('data-t'); });
+  var kind='', sec='';
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim(); }
+  function esc(s){ var m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}; return s.replace(/[&<>"']/g,function(c){return m[c];}); }
+  function hl(cell, text, toks){
+    if(!toks.length){ cell.innerHTML=esc(text); return; }
+    var k=[]; toks.forEach(function(t){ k.push(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); });
+    var re=new RegExp('('+k.join('|')+')','ig');
+    cell.innerHTML=esc(text).replace(re,'<mark>$1</mark>');
+  }
+  function apply(){
+    var raw=q.value.trim(), v=norm(raw);
+    var num=null, m=raw.match(/(\d{1,3})/); if(m) num=parseInt(m[1],10);
+    var toks=v?v.split(' ').filter(Boolean):[];
+    var hit=0;
+    rows.forEach(function(tr){
+      var no=parseInt(tr.getAttribute('data-no'),10);
+      var ok=(!kind||tr.getAttribute('data-kind')===kind)&&(!sec||tr.getAttribute('data-sec').indexOf(sec)===0);
+      if(ok&&toks.length){
+        var hay=[tr.getAttribute('data-py'),norm(tr.getAttribute('data-ac')),
+                 norm(tr.getAttribute('data-sec')),norm(tr._txt)].join(' ');
+        ok=toks.every(function(t){
+          var digits=t.replace(/[^0-9]/g,'');
+          if(/^第?\d+课?$/.test(t)) return digits?no===parseInt(digits,10):true;
+          return hay.indexOf(t)>=0;
+        });
+      }
+      tr.style.display=ok?'':'none';
+      if(ok) hit++;
+      hl(tr._t, tr._txt, ok?toks.filter(function(t){return /[^\d第课]/.test(t);}):[]);
+    });
+    cnt.textContent='命中 '+hit+' 课';
+    empty.style.display=hit?'none':'block';
+  }
+  q.addEventListener('input',apply);
+  clear.addEventListener('click',function(){
+    q.value=''; kind=''; sec='';
+    [].forEach.call(document.querySelectorAll('.qchip'),function(b){ b.classList.remove('on'); });
+    var all=document.querySelector('.qchip[data-kind=""]'); if(all) all.classList.add('on');
+    apply(); q.focus();
+  });
+  [].forEach.call(document.querySelectorAll('.qchip'),function(b){
+    b.addEventListener('click',function(){
+      if(b.dataset.sec){
+        var s=b.dataset.sec; sec=(sec===s)?'':s;
+        [].forEach.call(document.querySelectorAll('.qchip[data-sec]'),function(x){ x.classList.toggle('on', x.dataset.sec===sec); });
+      } else if(b.dataset.kind!==undefined){
+        var k2=b.dataset.kind; kind=(kind===k2)?'':k2;
+        [].forEach.call(document.querySelectorAll('.qchip[data-kind]'),function(x){ x.classList.toggle('on', x.dataset.kind===kind); });
+      }
+      apply();
+    });
+  });
+  q.addEventListener('keydown',function(e){
+    if(e.key!=='Enter') return;
+    var vis=rows.filter(function(tr){return tr.style.display!=='none';});
+    if(vis.length===1){ location.href=vis[0].querySelector('.c-title a').getAttribute('href'); }
+  });
+  apply();
+})();
+</script>
+</body></html>

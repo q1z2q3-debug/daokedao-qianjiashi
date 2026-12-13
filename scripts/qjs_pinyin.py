@@ -1,0 +1,39 @@
+"""千家诗课页拼音：pypinyin 生成，多音字按本诗读法人工校正。
+
+用法：py_line("云淡风轻近午天，") -> ["yún","dàn",...]（不含标点）。
+校正表以「句 + 字位」为准，避免一串全局替换误伤他课。
+"""
+from pypinyin import pinyin, Style
+
+# (句, 字序从 0 起) -> 本读
+CORR = {
+    ("草色遥看近却无，", 5): "kān",     # 看花人、遥看：平声 kān
+    ("出门俱是看花人。", 5): "kān",
+    ("绝胜烟柳满皇都。", 6): "dū",      # 皇都：京城 dū
+    ("胜日寻芳泗水滨，", 0): "shèng",
+    ("春宵一刻值千金，", 2): "yí",      # 一 在去声前变阳平
+    ("无边光景一时新。", 5): "yì",      # 一 在阳平前变去声
+    ("最是一年春好处，", 4): "yì",
+}
+
+PUNCT = "，。！？；：、"
+
+
+def py_line(line):
+    items = pinyin(line, style=Style.TONE, errors="ignore")
+    chars = [c for c in line if c not in PUNCT]
+    out = []
+    for i, c in enumerate(chars):
+        v = CORR.get((line, i))
+        out.append(v if v else (items[i][0] if i < len(items) else ""))
+    return chars, out
+
+
+def py_word(w):
+    items = pinyin(w, style=Style.TONE, errors="ignore")
+    return items[0][0] if items else ""
+
+
+if __name__ == "__main__":
+    for l in ["草色遥看近却无。", "绝胜烟柳满皇都。"]:
+        print(py_line(l))
