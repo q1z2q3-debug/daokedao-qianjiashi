@@ -848,6 +848,186 @@ def scene24():
                note="客中 · 琥珀", ink=INK_N, sub=(206, 196, 172), rule=(206, 170, 96))
     return sp.save(img, os.path.join(OUT, "lesson024.png"))
 
+
+
+def peach(d, bx, by, h=300, r=110, seed=1, cols=((206, 108, 118), (228, 146, 150), (240, 186, 186))):
+    """桃树：主干、三枝、花簇。"""
+    d.line([(bx, by), (bx + 8, by - h * 0.62)], fill=(84, 62, 48, 255), width=14)
+    for k in (-1, 0, 1):
+        d.line([(bx + 8, by - h * 0.55), (bx + k * 78, by - h)], fill=(84, 62, 48, 255), width=7)
+    for k in (-1, 0, 1):
+        blossom(d, bx + k * 66, by - h - 10, r * (0.8 if k else 1.0), 30, list(cols), seed + k)
+
+
+def reeds(d, x1, x2, ybase, n=16, col=(150, 148, 92), seed=3):
+    random.seed(seed)
+    for i in range(n):
+        x = random.randint(x1, x2)
+        h = random.randint(70, 150)
+        d.line([(x, ybase), (x + random.randint(-14, 10), ybase - h)], fill=col + (225,), width=3)
+        d.ellipse([x - 4, ybase - h - 12, x + 6, ybase - h + 2], fill=(176, 170, 110, 230))
+
+
+def moss(d, x1, x2, y1, y2, n=18, seed=5):
+    random.seed(seed)
+    for i in range(n):
+        x = random.randint(x1, x2); y = random.randint(y1, y2)
+        d.ellipse([x - 34, y - 10, x + 34, y + 12], fill=(104, 126, 82, 190))
+
+
+def rapeseed(d, x1, x2, ybase, n=40, seed=7):
+    random.seed(seed)
+    for i in range(n):
+        x = random.randint(x1, x2)
+        h = random.randint(40, 80)
+        d.line([(x, ybase), (x, ybase - h)], fill=(112, 128, 66, 230), width=2)
+        for k in range(3):
+            d.ellipse([x - 8, ybase - h + k * 12 - 8, x + 8, ybase - h + k * 12 + 4], fill=(226, 206, 88, 240))
+
+
+
+def scene25():
+    img, d = sp.canvas(); sp.vgrad(img, d, DAY)
+    sp.clouds(d, 860, [(200, 260)])
+    sp.ridges(d, 940, [(900, (162, 172, 158), 30)])
+    ground(d, 1120, (138, 146, 108), (114, 124, 92), seed=251)
+    # 屋檐横梁（题屏之「屏」：梁间）
+    d.rectangle([0, 0, W, 120], fill=(88, 68, 50, 255))
+    d.rectangle([0, 120, W, 150], fill=(70, 54, 40, 255))
+    d.rectangle([0, 150, 150, 1500], fill=(96, 76, 56, 255))
+    d.rectangle([W - 150, 150, W, 1500], fill=(96, 76, 56, 255))
+    # 燕巢与双燕
+    d.polygon([(760, 150), (880, 150), (860, 210), (780, 210)], fill=(92, 74, 54, 255))
+    swallow(d, 700, 230, 1.1, col=(70, 62, 52))
+    swallow(d, 930, 250, 1.0, col=(70, 62, 52))
+    # 芝山与拄杖人
+    d.polygon([(760, 1130), (980, 700), (1200, 1130)], fill=(126, 142, 112, 255))
+    d.polygon([(900, 1130), (1040, 840), (1200, 1130)], fill=(112, 130, 100, 255))
+    d.polygon([(700, 1130), (1200, 1130), (1180, 1170), (720, 1170)], fill=(104, 118, 92, 255))
+    figure(d, 560, 1430, 230, cloth=(70, 66, 60))
+    d.line([(590, 1360), (630, 1600)], fill=(112, 86, 58, 255), width=6)
+    d.ellipse([500, 1330, 540, 1372], fill=(150, 116, 70, 255))
+    sp.caption(d, "题屏", "〔宋〕刘季孙", ["呢喃燕子语梁间，", "底事来惊梦里闲。", "说与旁人浑不解，", "杖藜携酒看芝山。"],
+               note="题屏 · 芝山", title_xy=(200, 180), ink=(52, 44, 34), sub=(92, 78, 60), rule=(150, 118, 78))
+    return sp.save(img, os.path.join(OUT, "lesson025.png"))
+
+
+def scene26():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (214, 218, 206)), (0.45, (206, 206, 188)), (0.7, (180, 176, 156)), (1.0, (108, 112, 96))])
+    sp.ridges(d, 980, [(940, (152, 158, 146), 30)])
+    sp.water(d, 1080, deep=(118, 130, 124), band=(160, 170, 160, 12), ripple=(186, 196, 184, 26))
+    ground(d, 1380, (126, 132, 100), (102, 110, 84), seed=261)
+    # 芳洲
+    d.ellipse([240, 1330, 820, 1460], fill=(134, 140, 104, 255))
+    reeds(d, 260, 800, 1400, 22, seed=263)
+    # 柳与柳絮
+    willow(d, 1080, 1500, 1.0, seed=265, col=(146, 160, 92))
+    random.seed(267)
+    for i in range(70):
+        x = random.randint(40, 1240); y = random.randint(600, 1500)
+        r = random.randint(2, 6)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(238, 236, 216, 190))
+    # 桃花逐水
+    for i in range(26):
+        x = random.randint(60, 1260); y = random.randint(1090, 1260)
+        d.ellipse([x - 7, y - 5, x + 7, y + 5], fill=random.choice([(216, 128, 134), (232, 158, 158)]) + (230,))
+    figure(d, 520, 1430, 210, cloth=(66, 62, 58))
+    d.line([(548, 1370), (580, 1600)], fill=(112, 86, 58, 255), width=6)
+    sp.caption(d, "绝句漫兴", "〔唐〕杜甫", ["肠断春江欲尽头，", "杖藜徐步立芳洲。", "颠狂柳絮随风舞，", "轻薄桃花逐水流。"],
+               note="漫兴 · 芳洲", ink=(50, 46, 38), sub=(90, 82, 66), rule=(148, 122, 80))
+    return sp.save(img, os.path.join(OUT, "lesson026.png"))
+
+
+def scene27():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (232, 218, 202)), (0.45, (224, 200, 184)), (0.75, (196, 172, 156)), (1.0, (118, 108, 96))])
+    sp.ridges(d, 940, [(900, (150, 132, 118), 60), (860, (124, 110, 100), 40)])
+    ground(d, 1120, (150, 138, 108), (122, 114, 88), seed=271)
+    # 桃林
+    for i, (bx, by, h, r, seed) in enumerate([(220, 1240, 330, 120, 273), (560, 1180, 380, 140, 275), (900, 1260, 320, 110, 277), (1180, 1200, 350, 120, 279)]):
+        peach(d, bx, by, h, r, seed)
+    # 溪：自山中出
+    d.polygon([(560, 1120), (700, 1120), (900, H), (420, H)], fill=(116, 134, 128, 255))
+    random.seed(281)
+    for i in range(20):
+        x = random.randint(460, 860); y = random.randint(1250, 1700)
+        d.ellipse([x - 5, y - 4, x + 5, y + 4], fill=(226, 144, 148, 230))
+    # 渔郎小舟
+    sp.boat(d, 620, 1520, (70, 52, 40), (92, 66, 46), (52, 50, 46), person=(700, 1520))
+    sp.caption(d, "庆全庵桃花", "〔宋〕谢枋得", ["寻得桃源好避秦，", "桃红又是一年春。", "花飞莫遣随流水，", "怕有渔郎来问津。"],
+               note="桃源 · 问津", ink=(52, 44, 36), sub=(94, 80, 64), rule=(150, 120, 80))
+    return sp.save(img, os.path.join(OUT, "lesson027.png"))
+
+
+def scene28():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (228, 208, 186)), (0.5, (222, 194, 172)), (1.0, (150, 118, 96))])
+    # 红尘
+    d.rectangle([0, 1180, W, 1520], fill=(196, 158, 126, 240))
+    random.seed(283)
+    for i in range(30):
+        x = random.randint(0, W); y = random.randint(1180, 1500)
+        d.ellipse([x - 40, y - 14, x + 40, y + 14], fill=(206, 170, 136, 90))
+    # 观墙与门
+    wall(d, 1080, 360, 0, W, body=(168, 146, 124), cap=(88, 74, 62))
+    d.rectangle([620, 760, 800, 1080], fill=(96, 72, 56, 255))
+    d.rectangle([636, 776, 784, 1080], fill=(120, 90, 68, 255))
+    # 桃千树
+    for i in range(6):
+        x = 80 + i * 220
+        peach(d, x, 1120, 260, 96, 285 + i)
+    # 看花人（背影）
+    for i in range(4):
+        figure(d, 260 + i * 190, 1500, 190, cloth=(80, 66, 62))
+    sp.caption(d, "玄都观桃花", "〔唐〕刘禹锡", ["紫陌红尘拂面来，", "无人不道看花回。", "玄都观里桃千树，", "尽是刘郎去后栽。"],
+               note="玄都 · 刘郎", ink=(58, 42, 32), sub=(96, 76, 60), rule=(160, 118, 74))
+    return sp.save(img, os.path.join(OUT, "lesson028.png"))
+
+
+def scene29():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (222, 220, 200)), (0.5, (210, 206, 184)), (1.0, (140, 138, 118))])
+    sp.ridges(d, 900, [(860, (156, 158, 140), 26)])
+    ground(d, 1100, (128, 136, 104), (104, 112, 84), seed=291)
+    # 院墙（低）
+    wall(d, 980, 220, 0, W, body=(158, 146, 124), cap=(92, 80, 66))
+    # 百亩庭：苔与菜花
+    moss(d, 60, 1240, 1140, 1520, 30, seed=293)
+    rapeseed(d, 120, 1180, 1500, 54, seed=295)
+    # 空台（种桃处）
+    d.polygon([(760, 1120), (1000, 1120), (1030, 1220), (730, 1220)], fill=(146, 134, 112, 255))
+    d.rectangle([730, 1220, 1030, 1240], fill=(124, 112, 94, 255))
+    # 刘郎独立
+    figure(d, 880, 1460, 240, cloth=(62, 58, 58))
+    sp.caption(d, "再游玄都观", "〔唐〕刘禹锡", ["百亩庭中半是苔，", "桃花净尽菜花开。", "种桃道士归何处，", "前度刘郎今又来。"],
+               note="再游 · 菜花", ink=(50, 46, 38), sub=(90, 84, 68), rule=(146, 124, 82))
+    return sp.save(img, os.path.join(OUT, "lesson029.png"))
+
+
+def scene30():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (198, 206, 204)), (0.45, (186, 194, 188)), (0.7, (150, 160, 154)), (1.0, (74, 84, 82))])
+    sp.ridges(d, 900, [(860, (128, 138, 132), 46), (820, (104, 116, 112), 34)])
+    ground(d, 1120, (108, 122, 96), (86, 100, 82), seed=301)
+    # 涧：两侧岸，中间水
+    d.polygon([(0, 1120), (470, 1120), (620, H), (0, H)], fill=(96, 108, 88, 255))
+    d.polygon([(860, 1120), (W, 1120), (W, H), (700, H)], fill=(96, 108, 88, 255))
+    d.polygon([(470, 1120), (860, 1120), (700, H), (620, H)], fill=(112, 130, 126, 255))
+    random.seed(303)
+    for i in range(26):
+        x = random.randint(620, 700); y = random.randint(1180, 1750)
+        d.line([(x, y), (x, y - 26)], fill=(190, 204, 196, 90), width=3)
+    # 幽草
+    sp.grass(d, 60, 480, 1560, slope=-0.04, col=(104, 128, 76, 230))
+    sp.grass(d, 880, 1260, 1560, slope=0.04, col=(104, 128, 76, 230))
+    # 深树黄鹂
+    d.line([(1080, 1560), (1100, 900)], fill=(64, 56, 48, 255), width=16)
+    for k in range(4):
+        d.ellipse([1000 + k * 40, 760 - k * 26, 1200 + k * 30, 940 - k * 30], fill=(70, 88, 62, 220))
+    bird(d, 1040, 860, (228, 194, 72), 1.1, up=True)
+    # 野渡空舟自横
+    sp.boat(d, 760, 1480, (58, 46, 38), (82, 62, 44), (40, 44, 42))
+    rain(d, 200, seed=305, col=(206, 214, 210))
+    sp.caption(d, "滁州西涧", "〔唐〕韦应物", ["独怜幽草涧边生，", "上有黄鹂深树鸣。", "春潮带雨晚来急，", "野渡无人舟自横。"],
+               note="西涧 · 野渡", ink=(44, 48, 44), sub=(82, 88, 82), rule=(126, 134, 116))
+    return sp.save(img, os.path.join(OUT, "lesson030.png"))
+
 def montage(paths, out):
     thumbs = [Image.open(p).resize((336, 449)) for p in paths]
     rows = (len(thumbs) + 2) // 3
@@ -863,6 +1043,7 @@ if __name__ == "__main__":
     ps = [f() for f in (scene1, scene2, scene3, scene4, scene5, scene6,
                          scene7, scene8, scene9, scene10, scene11, scene12,
                          scene13, scene14, scene15, scene16, scene17, scene18,
-                         scene19, scene20, scene21, scene22, scene23, scene24)]
+                         scene19, scene20, scene21, scene22, scene23, scene24,
+                         scene25, scene26, scene27, scene28, scene29, scene30)]
     print("\n".join(ps))
     print("montage", montage(ps, os.path.join(os.path.dirname(HERE), ".chk", "qjs_figs.png")))
