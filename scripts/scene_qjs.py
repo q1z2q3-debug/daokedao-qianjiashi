@@ -2483,6 +2483,214 @@ def scene72():
     return sp.save(img, os.path.join(OUT, "lesson072.png"))
 
 
+def crescent(d, cx, cy, r=58, col=(246, 240, 216), thick=0.86, tilt=-34):
+    pl = []
+    for k in range(61):
+        a = math.radians(-96 + 192 * k / 60 + tilt)
+        pl.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    r2 = r * thick
+    cx2 = cx + r * 0.52 * math.cos(math.radians(tilt))
+    cy2 = cy + r * 0.52 * math.sin(math.radians(tilt))
+    for k in range(61):
+        a = math.radians(96 - 192 * k / 60 + tilt)
+        pl.append((cx2 + r2 * math.cos(a), cy2 + r2 * math.sin(a)))
+    d.polygon(pl, fill=col + (238,))
+
+
+def crape(d, x, y, r=90, n=26, seed=3, col=((198, 120, 168), (218, 150, 190), (232, 184, 214))):
+    random.seed(seed)
+    for i in range(n):
+        ax = x + random.randint(-r, r); ay = y + random.randint(-r // 2, r // 2)
+        rr = random.randint(10, 20)
+        d.ellipse([ax - rr, ay - rr, ax + rr, ay + rr], fill=random.choice(col))
+
+
+def bamboo_hut(d, cx, base, w=380, h=300, col=(150, 140, 96), roof=(96, 108, 74)):
+    d.rectangle([cx - w // 2, base - h, cx + w // 2, base], fill=col)
+    for x in range(cx - w // 2 + 18, cx + w // 2, 34):
+        d.line([(x, base - h + 6), (x, base - 4)], fill=(126, 118, 80, 210), width=6)
+    d.polygon([(cx - w // 2 - 40, base - h), (cx + w // 2 + 40, base - h),
+               (cx + w // 2 - 20, base - h - 96), (cx - w // 2 + 20, base - h - 96)], fill=roof)
+    d.rectangle([cx - w // 2 - 14, base - 34, cx + w // 2 + 14, base - 6], fill=(120, 112, 78, 255))
+
+
+def clepsydra(d, cx, cy, s=1.0, col=(120, 116, 104)):
+    d.ellipse([cx - 46 * s, cy - 30 * s, cx + 46 * s, cy + 30 * s], fill=col)
+    d.rectangle([cx - 44 * s, cy - 70 * s, cx + 44 * s, cy - 18 * s], fill=col)
+    d.ellipse([cx - 44 * s, cy - 78 * s, cx + 44 * s, cy - 58 * s], fill=(146, 142, 128))
+    d.rectangle([cx - 6 * s, cy - 8 * s, cx + 6 * s, cy + 40 * s], fill=(104, 100, 90))
+    d.ellipse([cx - 30 * s, cy + 36 * s, cx + 30 * s, cy + 62 * s], fill=(110, 106, 96))
+
+
+def scene73():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (26, 32, 50)), (0.34, (44, 52, 68)), (0.66, (86, 90, 88)), (1.0, (30, 34, 36))])
+    sp.stars(d, ymax=700, n=34, seed=731)
+    crescent(d, 1100, 300, 70)
+    sp.stars(d, ymax=340, n=8, seed=732)
+    ground(d, 1180, (78, 88, 74), (62, 70, 60), seed=733)
+    # 宫墙
+    d.rectangle([0, 760, 1328, 880], fill=(96, 84, 76, 255))
+    d.rectangle([0, 740, 1328, 766], fill=(62, 54, 48, 255))
+    # 绿槐夹道：两列树
+    for x in (140, 340, 540, 760, 980, 1180):
+        d.line([(x, 1240), (x, 900)], fill=(78, 66, 50, 255), width=16)
+        for i in range(3):
+            cx = x + (-1) ** i * 60; cy = 880 - i * 40
+            blossom(d, cx, cy, 96, 26, [(78, 108, 66), (96, 126, 76), (116, 142, 82)], 734 + x % 9)
+    # 集昏鸦
+    random.seed(735)
+    for i in range(12):
+        bird(d, random.randint(120, 1220), random.randint(840, 940), (38, 36, 34), 0.55)
+    # 玉堂与紫薇
+    d.rectangle([860, 940, 1220, 1240], fill=(120, 104, 86, 255))
+    d.polygon([(830, 946), (1250, 946), (1190, 866), (890, 866)], fill=(70, 58, 48, 255))
+    d.rectangle([1000, 1050, 1090, 1240], fill=(196, 176, 130, 235))
+    crape(d, 700, 1120, 110, 30, 736)
+    d.line([(700, 1240), (700, 1100)], fill=(76, 64, 48, 255), width=10)
+    # 赐坐赐茶：案与盏
+    d.rectangle([200, 1330, 460, 1362], fill=(96, 70, 50, 255))
+    d.ellipse([290, 1300, 350, 1334], fill=(214, 206, 184, 255))
+    figure(d, 200, 1360, 240, cloth=(88, 92, 108))
+    sp.caption(d, "入直", "〔宋〕周必大", ["绿槐夹道集昏鸦，", "敕使传宣坐赐茶。", "归到玉堂清不寐，", "月钩初上紫薇花。"],
+               note="入直 · 紫薇", ink=INK_N, sub=(208, 200, 182), rule=(206, 170, 96))
+    return sp.save(img, os.path.join(OUT, "lesson073.png"))
+
+
+def scene74():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (228, 228, 216)), (0.34, (226, 220, 198)), (0.64, (198, 200, 176)), (1.0, (120, 138, 112))])
+    sp.ridges(d, 1020, [(980, (150, 160, 142), 30)])
+    sp.water(d, 1120, deep=(120, 146, 132), band=(186, 202, 186, 12), ripple=(206, 216, 200, 20))
+    ground(d, 1240, (140, 156, 108), (116, 132, 92), seed=741)
+    # 亭
+    d.rectangle([420, 860, 1000, 1120], fill=(176, 164, 132, 255))
+    d.polygon([(380, 866), (1040, 866), (960, 760), (460, 760)], fill=(104, 90, 70, 255))
+    for x in (470, 950):
+        d.rectangle([x, 990, x + 26, 1240], fill=(120, 104, 82, 255))
+    # 纸屏石枕竹方床
+    d.rectangle([540, 1030, 800, 1046], fill=(150, 134, 106, 255))
+    screen(d, 580, 900, 780, 1030, body=(236, 232, 218), frame=(128, 112, 86))
+    d.rectangle([560, 1060, 830, 1120], fill=(214, 200, 172, 255))
+    d.ellipse([600, 1024, 700, 1072], fill=(198, 192, 178, 255))
+    # 卧者：头在石枕，身横在竹床
+    d.ellipse([626, 1030, 706, 1102], fill=(206, 176, 146, 255))
+    d.rounded_rectangle([676, 1056, 886, 1120], radius=26, fill=(198, 188, 170, 255))
+    d.line([(878, 1106), (936, 1124)], fill=(176, 166, 148, 255), width=10)
+    # 抛书：书在床沿地上
+    d.rectangle([300, 1272, 400, 1310], fill=(236, 230, 214, 255))
+    d.line([(374, 1278), (396, 1304)], fill=(198, 190, 172, 255), width=5)
+    # 渔舟吹笛
+    sp.boat(d, 1120, 1300, hull=(96, 74, 52), canopy=(70, 66, 54), shadow=True)
+    figure(d, 1120, 1290, 120, cloth=(88, 84, 76))
+    d.line([(1128, 1200), (1170, 1178)], fill=(210, 196, 160, 255), width=5)
+    for i in range(3):
+        d.arc([1150 + i * 30, 1160 - i * 16, 1230 + i * 30, 1200 - i * 16], 200, 340, fill=(210, 210, 190, 120))
+    sp.caption(d, "夏日登车盖亭", "〔宋〕蔡确", ["纸屏石枕竹方床，", "手倦抛书午梦长。", "睡起莞然成独笑，", "数声渔笛在沧浪。"],
+               note="车盖亭 · 午梦", ink=(48, 52, 44), sub=(84, 90, 70), rule=(140, 132, 88))
+    return sp.save(img, os.path.join(OUT, "lesson074.png"))
+
+
+def scene75():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (22, 28, 46)), (0.32, (38, 44, 62)), (0.62, (70, 74, 80)), (1.0, (26, 30, 34))])
+    sp.stars(d, ymax=760, n=40, seed=751)
+    ground(d, 1160, (68, 72, 66), (52, 56, 52), seed=752)
+    # 禁门深锁
+    d.rectangle([60, 700, 520, 1160], fill=(74, 62, 56, 255))
+    d.rectangle([60, 680, 530, 706], fill=(50, 42, 38, 255))
+    d.rectangle([150, 860, 300, 1160], fill=(46, 40, 38, 255))
+    d.rectangle([320, 900, 440, 1160], fill=(46, 40, 38, 255))
+    for x in (170, 250, 350, 410):
+        d.ellipse([x, 1000, x + 16, 1046], fill=(198, 172, 96, 235))
+    # 案上浓墨与麻纸
+    d.rectangle([620, 1080, 1000, 1112], fill=(88, 66, 50, 255))
+    d.rectangle([650, 1030, 780, 1080], fill=(230, 224, 206, 255))
+    d.rectangle([800, 1036, 900, 1080], fill=(232, 226, 208, 255))
+    d.ellipse([820, 1016, 870, 1040], fill=(30, 30, 32, 255))
+    d.rectangle([930, 1000, 946, 1060], fill=(120, 104, 80, 255))  # 笔
+    figure(d, 700, 1110, 210, cloth=(86, 88, 100))
+    # 一池月浸紫薇花
+    d.rectangle([620, 1240, 1300, 1320], fill=(56, 78, 86, 255))
+    softglow(d, 960, 1270, 40, color=(226, 232, 232), alpha=60, n=30, grow=4.0)
+    for x in range(600, 1320, 64):
+        d.ellipse([x, 1230, x + 70, 1250], fill=(96, 96, 84, 220))
+    crape(d, 1180, 1200, 100, 26, 753, col=((186, 118, 166), (206, 144, 184), (224, 178, 208)))
+    d.line([(1180, 1330), (1180, 1200)], fill=(70, 60, 46, 255), width=9)
+    sp.caption(d, "直玉堂作", "〔宋〕洪咨夔", ["禁门深锁寂无哗，", "浓墨淋漓两相麻。", "唱彻五更天未晓，", "一池月浸紫薇花。"],
+               note="玉堂 · 夜值", ink=INK_N, sub=(206, 198, 180), rule=(206, 170, 96))
+    return sp.save(img, os.path.join(OUT, "lesson075.png"))
+
+
+def scene76():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (216, 226, 220)), (0.36, (212, 222, 212)), (0.66, (176, 192, 170)), (1.0, (108, 128, 106))])
+    sp.water(d, 1080, deep=(112, 138, 128), band=(180, 196, 178, 12), ripple=(200, 210, 194, 20))
+    ground(d, 1240, (128, 148, 104), (106, 124, 88), seed=761)
+    # 西江取竹起高楼
+    bamboo_hut(d, 420, 1240, 460, 420)
+    for i in range(4):
+        d.rectangle([420 - 230 + i * 8, 1100 + i * 30, 420 - 210 + i * 8, 1240], fill=(140, 150, 96, 255))
+    # 纱帽闲眠
+    d.ellipse([560, 1010, 700, 1060], fill=(58, 58, 60, 255))
+    d.rectangle([600, 1060, 660, 1100], fill=(70, 70, 72, 255))
+    figure(d, 700, 1120, 240, cloth=(190, 184, 168))  # 闲眠者伏案
+    # 水鸥
+    for x, y, sc2 in [(1000, 1000, 1.0), (1120, 960, 0.85)]:
+        egret(d, x, y, sc2)
+    # 蒲葵扇搁着
+    d.ellipse([520, 1160, 640, 1206], fill=(206, 186, 128, 255))
+    for k in range(4):
+        d.line([(520 + k * 30, 1204), (560 + k * 30, 1164)], fill=(170, 150, 100, 255), width=4)
+    sp.caption(d, "竹楼", "〔唐〕李嘉祐", ["傲吏身闲笑五侯，", "西江取竹起高楼。", "南风不用蒲葵扇，", "纱帽闲眠对水鸥。"],
+               note="竹楼 · 水鸥", ink=(46, 54, 44), sub=(84, 94, 70), rule=(140, 132, 88))
+    return sp.save(img, os.path.join(OUT, "lesson076.png"))
+
+
+def scene77():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (232, 206, 172)), (0.32, (226, 184, 148)), (0.6, (176, 144, 118)), (1.0, (74, 68, 62))])
+    ground(d, 1180, (120, 110, 88), (100, 90, 72), seed=771)
+    # 丝纶阁（中书省）
+    d.rectangle([200, 820, 900, 1180], fill=(146, 128, 104, 255))
+    d.polygon([(160, 826), (940, 826), (880, 740), (220, 740)], fill=(86, 72, 58, 255))
+    d.rectangle([300, 940, 470, 1180], fill=(196, 176, 132, 235))
+    d.rectangle([620, 940, 790, 1180], fill=(196, 176, 132, 235))
+    # 钟鼓楼
+    tower(d, 1080, 1180, 190, 300, wall=(130, 112, 92), roof=(70, 58, 50))
+    # 刻漏
+    clepsydra(d, 520, 1080, 1.1)
+    # 独坐之人
+    figure(d, 700, 1120, 260, cloth=(92, 88, 82))
+    # 紫薇花对紫微郎
+    crape(d, 950, 1080, 120, 30, 772)
+    d.line([(950, 1180), (950, 1060)], fill=(74, 62, 46, 255), width=10)
+    sp.caption(d, "直中书省", "〔唐〕白居易", ["丝纶阁下文章静，", "钟鼓楼中刻漏长。", "独坐黄昏谁是伴，", "紫薇花对紫微郎。"],
+               note="中书省 · 紫薇", ink=(52, 42, 34), sub=(92, 78, 62), rule=(150, 124, 84))
+    return sp.save(img, os.path.join(OUT, "lesson077.png"))
+
+
+def scene78():
+    img, d = sp.canvas(); sp.vgrad(img, d, [(0.0, (222, 232, 228)), (0.34, (214, 226, 220)), (0.6, (186, 204, 190)), (1.0, (110, 128, 106))])
+    ground(d, 1000, (150, 162, 118), (128, 142, 100), seed=781)
+    # 半亩方塘
+    d.ellipse([180, 1120, 1180, 1640], fill=(126, 146, 138, 255))
+    d.ellipse([210, 1136, 1150, 1618], fill=(150, 172, 162, 255))
+    # 天光云影共徘徊
+    random.seed(782)
+    for i in range(4):
+        cx = random.randint(340, 980); cy = random.randint(1220, 1500)
+        for k in range(5):
+            d.ellipse([cx + k * 44 - 110, cy, cx + k * 44 + 30, cy + 44], fill=(238, 240, 232, 110))
+    softglow(d, 760, 1260, 40, color=(255, 252, 224), alpha=70, n=26, grow=3.0)
+    # 源头活水
+    d.polygon([(1180, 1300), (1328, 1250), (1328, 1330), (1180, 1370)], fill=(158, 184, 172, 255))
+    d.arc([1080, 1280, 1240, 1400], 200, 340, fill=(200, 214, 200, 200))
+    for i in range(3):
+        d.arc([1140 + i * 26, 1264 + i * 20, 1220 + i * 26, 1300 + i * 20], 210, 330, fill=(206, 218, 204, 150))
+    # 塘沿石
+    for x in range(220, 1160, 84):
+        d.ellipse([x, 1600, x + 92, 1640], fill=(168, 172, 148, 210))
+    sp.caption(d, "观书有感", "〔宋〕朱熹", ["半亩方塘一鉴开，", "天光云影共徘徊。", "问渠那得清如许，", "为有源头活水来。"],
+               note="方塘 · 源头", ink=(46, 54, 44), sub=(84, 94, 70), rule=(140, 132, 88))
+    return sp.save(img, os.path.join(OUT, "lesson078.png"))
+
+
 def montage(paths, out):
     thumbs = [Image.open(p).resize((336, 449)) for p in paths]
     rows = (len(thumbs) + 2) // 3
@@ -2506,6 +2714,7 @@ if __name__ == "__main__":
                          scene49, scene50, scene51, scene52, scene53, scene54,
                          scene55, scene56, scene57, scene58, scene59, scene60,
                          scene61, scene62, scene63, scene64, scene65, scene66,
-                         scene67, scene68, scene69, scene70, scene71, scene72)]
+                         scene67, scene68, scene69, scene70, scene71, scene72,
+                         scene73, scene74, scene75, scene76, scene77, scene78)]
     print("\n".join(ps))
     print("montage", montage(ps, os.path.join(os.path.dirname(HERE), ".chk", "qjs_figs.png")))
