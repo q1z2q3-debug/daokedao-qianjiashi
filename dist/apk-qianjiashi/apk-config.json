@@ -3,8 +3,8 @@
   "out": "daokedao-qianjiashi",
   "package": "com.runze.daokedaoqianjiashi",
   "app_name": "道可道之千家诗",
-  "version_code": 248,
-  "version_name": "0.1.22",
+  "version_code": 249,
+  "version_name": "0.1.23",
   "docs": "docs",
   "entry": "index.html",
   "copy_files": [
@@ -144,7 +144,10 @@
     "lesson129.html",
     "lesson130.html",
     "lesson131.html",
-    "lesson132.html"
+    "lesson132.html",
+    "lesson133.html",
+    "lesson134.html",
+    "lesson135.html"
   ],
   "copy_dirs": [
     [
