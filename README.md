@@ -4,7 +4,7 @@
 
 - 读本：https://q1z2q3-debug.github.io/daokedao-qianjiashi/
 - 目录：https://q1z2q3-debug.github.io/daokedao-qianjiashi/mulu.html
-- 安卓离线包：https://github.com/q1z2q3-debug/daokedao-qianjiashi/releases/download/apk-v0.1.15/daokedao-qianjiashi-v0.1.15.apk （26.5 MB，断网可读，零权限）
+- 安卓离线包：https://github.com/q1z2q3-debug/daokedao-qianjiashi/releases/download/apk-v0.1.16/daokedao-qianjiashi-v0.1.16.apk （26.5 MB，断网可读，零权限）
 
 ## 体例
 
@@ -15,8 +15,8 @@
 3. **儿童版**：这一课在说什么／今天做三件／认三个字；
 4. **书法栏**：两字田字格，页内内联矢量，字形取内嵌楷体子集；
 5. **主图**：1328×1776 竖幅，`scripts/scene_qjs.py`；
-6. **跟读音轨**：`docs/audio/lessonNNN.mp3`，84 课齐备（v0.1.14 收卷），课页 base64 内嵌，手机端可离线播放。
-7. **安卓离线包**：`dist/daokedao-qianjiashi-v0.1.15.apk`，84 课页＋主图＋音轨全内嵌，`com.runze.daokedaoqianjiashi`，minSdk 21，零权限。
+6. **跟读音轨**：`docs/audio/lessonNNN.mp3`，96 课齐备（v0.1.16 收卷），课页 base64 内嵌，手机端可离线播放。
+7. **安卓离线包**：`dist/daokedao-qianjiashi-v0.1.16.apk`，96 课页＋主图＋音轨全内嵌，`com.runze.daokedaoqianjiashi`，minSdk 21，零权限。
 
 ## 卷次
 
@@ -35,7 +35,9 @@
 | 卷一 七绝（十一） | 061–066 | 已刊（乌衣巷、送元二使安西、题北榭碑、题淮南寺、秋月、七夕） |
 | 卷一 七绝（十二） | 067–072 | 已刊（立秋、秋夕、中秋月、江楼有感、题临安邸、晓出净慈寺送林子方） |
 | 卷一 七绝（十三） | 073–078 | 已刊（入直、夏日登车盖亭、直玉堂作、竹楼、直中书省、观书有感） |
-| 卷一 七绝（十四） | 079–084 | 已刊（泛舟、冷泉亭、冬景、枫桥夜泊、霜夜、早梅）· 卷一终 |
+| 卷一 七绝（十四） | 079–084 | 已刊（泛舟、冷泉亭、冬景、枫桥夜泊、霜夜、早梅） |
+| 卷一 七绝（十五） | 085–090 | 已刊（宫词·金殿、清明、绝句、饮湖上、梅、早春） |
+| 卷一 七绝（十六） | 091–096 | 已刊（雪梅二首、牧童、泊秦淮、归雁、题壁）· 卷一终 |
 
 ## 构建
 
