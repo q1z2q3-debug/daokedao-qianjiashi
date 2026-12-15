@@ -4,7 +4,7 @@
 
 - 读本：https://q1z2q3-debug.github.io/daokedao-qianjiashi/
 - 目录：https://q1z2q3-debug.github.io/daokedao-qianjiashi/mulu.html
-- 安卓离线包：https://github.com/q1z2q3-debug/daokedao-qianjiashi/releases/download/apk-v0.1.20/daokedao-qianjiashi-v0.1.20.apk （35.7 MB，断网可读，零权限）
+- 安卓离线包：https://github.com/q1z2q3-debug/daokedao-qianjiashi/releases/download/apk-v0.1.21/daokedao-qianjiashi-v0.1.21.apk （38.9 MB，断网可读，零权限）
 
 ## 体例
 
@@ -15,8 +15,8 @@
 3. **儿童版**：这一课在说什么／今天做三件／认三个字；
 4. **书法栏**：两字田字格，页内内联矢量，字形取内嵌楷体子集；
 5. **主图**：1328×1776 竖幅，`scripts/scene_qjs.py`；
-6. **跟读音轨**：`docs/audio/lessonNNN.mp3`，120 课齐备（v0.1.20，卷二 097–120 二十四课），课页 base64 内嵌，手机端可离线播放。
-7. **安卓离线包**：`dist/daokedao-qianjiashi-v0.1.20.apk`，120 课页＋主图＋音轨全内嵌，`com.runze.daokedaoqianjiashi`，minSdk 21，零权限。
+6. **跟读音轨**：`docs/audio/lessonNNN.mp3`，126 课齐备（v0.1.21，卷二 097–126 三十课），课页 base64 内嵌，手机端可离线播放。
+7. **安卓离线包**：`dist/daokedao-qianjiashi-v0.1.21.apk`，126 课页＋主图＋音轨全内嵌，`com.runze.daokedaoqianjiashi`，minSdk 21，零权限。
 
 ## 卷次
 
