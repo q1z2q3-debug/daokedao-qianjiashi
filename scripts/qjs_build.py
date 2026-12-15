@@ -58,6 +58,9 @@ CSS = """
 .notes li{margin:0 0 15px;padding-left:14px;border-left:2px solid #e7ddcd}
 .notes li b{font-family:"RunzeKai",serif;font-size:21px;color:#a6362c;letter-spacing:.03em}
 .notes li p{margin:6px 0 0;font-size:15px;line-height:2;color:var(--ink)}
+.kao{margin:14px 0 0;padding:14px 16px;border-left:2px solid #c9b79a;background:#fbf7ef;font-size:14px;line-height:2;color:#5d544a}
+.kao p{margin:0 0 8px}
+.kao p:last-child{margin:0}
 .kid{margin:18px 0 0}
 .kid h2{font-size:16px;letter-spacing:.1em;margin:18px 0 6px;color:#3b352d}
 .kid p{font-size:15px;line-height:1.95;color:var(--ink)}
@@ -166,6 +169,14 @@ def img_block(d):
             f'<div class="figcap">图 · {d["title"]}（{d["note"]}）</div>')
 
 
+def kao_block(d):
+    k = d.get("kao")
+    if not k:
+        return ""
+    body = "".join(f"<p>{x}</p>" for x in (k if isinstance(k, list) else [k]))
+    return f'<h2 class="sect">备考</h2>\n<div class="kao">{body}</div>\n'
+
+
 def lesson_html(d):
     notes = "\n".join(f"<li><b>{s}</b><p>{t}</p></li>" for s, t in d["notes"])
     do = "\n".join(f"<li>{x}</li>" for x in d["kid"]["do"])
@@ -193,6 +204,7 @@ def lesson_html(d):
 <ul class="notes">
 {notes}
 </ul>
+{kao_block(d)}
 
 <div class="kid">
 <h2>这一课在说什么</h2>
@@ -330,6 +342,10 @@ def index_html(lessons):
 
 <div class="meta chips"><span class="chip-label">已刊</span><span class="chip on">{len(lessons)} 课</span></div>
 {secblocks}
+<div class="kai">
+<h2 class="sect">校订与异文说明</h2>
+<div class="kao"><p>《花影》旧本《千家诗》署苏轼，本卷仍署苏轼；《宋诗钞》系之谢枋得，一说并存，见 031 课备考。</p><p>《游园不值》旧本作「十扣柴扉九不开」，本卷守旧本；通行本（《宋诗钞》）作「小扣柴扉久不开」，异文见 023 课备考，正文与音轨不改。</p><p>041–042 次序依《千家诗》旧本次第（蚕妇吟、寒夜）；中华书局张立敏本次序为暮春即事—登山—蚕妇吟—晚春，寒夜近卷末，与本卷不合，见 042 课备考。卷内课号已按此编定，音轨、主图、书法栏皆随号，不重排。</p></div>
+</div>
 <footer><span>{BOOK}</span><span>已刊 {len(lessons)} 课 · <a href="mulu.html" style="color:#9b2d20">目录</a></span></footer>
 </div></body></html>
 """
