@@ -6645,6 +6645,202 @@ def scene126():
     return sp.save(img, os.path.join(OUT, "lesson126.png"))
 
 
+def scene127():
+    img, d = sp.canvas()
+    sp.vgrad(img, d, [(0.0, (226, 220, 208)), (0.30, (220, 212, 198)), (0.52, (186, 178, 164)), (1.0, (132, 126, 116))])
+    sp.ridges(d, 960, [(900, (150, 144, 130), 30)])
+    ground(d, 960, (168, 160, 144), (140, 132, 118), seed=1271)
+    # 云阁：三层楼阁，画功臣像处
+    for tier, (ty, tw) in enumerate([(700, 130), (640, 108), (580, 88)]):
+        d.rectangle([240 - tw, ty, 240 + tw, ty + 84], fill=(122, 104, 84, 255))
+        d.polygon([(240 - tw - 26, ty), (240 + tw + 26, ty), (240 + tw, ty - 26), (240 - tw, ty - 26)], fill=(58, 46, 40, 255))
+        d.line([(240 + tw + 26, ty), (240 + tw + 34, ty - 12)], fill=(58, 46, 40, 255), width=5)
+        d.line([(240 - tw - 26, ty), (240 - tw - 34, ty - 12)], fill=(58, 46, 40, 255), width=5)
+        for x in range(240 - tw + 18, 240 + tw - 10, 46):
+            d.rectangle([x, ty + 14, x + 18, ty + 80], fill=(96, 80, 64, 255))
+    d.rectangle([200, 764, 280, 960], fill=(108, 92, 74, 255))
+    # 汉廷：右后一排宫墙短檐（简）
+    d.rectangle([980, 840, 1328, 960], fill=(126, 88, 74, 255))
+    d.polygon([(960, 840), (1340, 840), (1300, 812), (1000, 812)], fill=(70, 52, 46, 255))
+    # 骢马与白发御史：前景
+    # 骢马：青白杂毛，侧立，有腹线、四肢与尾
+    hx, hy = 720, 1420
+    d.polygon([(hx - 84, hy - 118), (hx + 66, hy - 130), (hx + 92, hy - 58), (hx + 50, hy - 34),
+               (hx - 70, hy - 46), (hx - 96, hy - 82)], fill=(198, 200, 198, 255))          # 躯干
+    d.line([(hx + 66, hy - 126), (hx + 96, hy - 206)], fill=(176, 178, 176, 255), width=26)  # 颈
+    d.polygon([(hx + 82, hy - 214), (hx + 126, hy - 224), (hx + 134, hy - 196), (hx + 96, hy - 186)],
+              fill=(198, 200, 198, 255))                                                  # 头
+    d.line([(hx + 96, hy - 224), (hx + 92, hy - 244)], fill=(84, 78, 72, 255), width=6)  # 耳
+    d.line([(hx + 130, hy - 204), (hx + 140, hy - 200)], fill=(70, 64, 60, 255), width=6)  # 鼻
+    for lx, ln in [(-72, 0), (-40, 4), (36, 2), (62, 0)]:
+        d.line([(hx + lx, hy - 44), (hx + lx + ln, hy + 10)], fill=(176, 178, 176, 255), width=11)
+        d.ellipse([hx + lx + ln - 8, hy + 6, hx + lx + ln + 10, hy + 26], fill=(96, 92, 88, 255))
+    d.line([(hx - 94, hy - 112), (hx - 118, hy - 30)], fill=(150, 152, 150, 255), width=8)   # 尾
+    d.line([(hx - 30, hy - 128), (hx - 26, hy - 160)], fill=(150, 152, 150, 255), width=16)  # 鬃
+    random.seed(1273)
+    for i in range(90):   # 青白杂毛
+        x = hx + random.randint(-92, 88); y = hy + random.randint(-160, -36)
+        d.ellipse([x, y, x + 7, y + 5], fill=(120, 126, 124, 190))
+    figure(d, 900, 1300, h=160, cloth=(58, 58, 66))
+    random.seed(1272)
+    for k in range(10):
+        x = 862 + k * 4
+        d.line([(x, 1086), (x + random.randint(-4, 4), 1086 + random.randint(34, 58))], fill=(236, 236, 230, 230), width=3)
+    sp.caption(d, "赠乔侍郎", "〔唐〕陈子昂", ["汉廷荣巧宦，", "云阁薄边功。", "可怜骢马使，", "白首为谁雄。"],
+               note="骢马 · 白首", ink=(52, 46, 40), sub=(96, 88, 78), rule=(150, 140, 124))
+    return sp.save(img, os.path.join(OUT, "lesson127.png"))
+
+
+def scene128():
+    img, d = sp.canvas()
+    sp.vgrad(img, d, [(0.0, (222, 214, 196)), (0.32, (214, 204, 186)), (0.54, (182, 170, 152)), (1.0, (128, 118, 104))])
+    sp.ridges(d, 900, [(850, (156, 142, 122), 34)])
+    ground(d, 900, (172, 156, 132), (144, 130, 110), seed=1281)
+    # 大梁城门（右后）
+    d.rectangle([980, 620, 1328, 900], fill=(120, 100, 82, 255))
+    d.rectangle([1150, 700, 1300, 900], fill=(70, 56, 46, 255))
+    d.polygon([(960, 620), (1340, 620), (1290, 586), (1010, 586)], fill=(64, 50, 44, 255))
+    for x in range(996, 1320, 46):
+        d.rectangle([x, 596, x + 24, 622], fill=(78, 62, 52, 255))
+    # 道（斜向城门）
+    d.polygon([(0, 1776), (420, 1776), (980, 940), (900, 900)], fill=(178, 164, 138, 255))
+    # 剑客：负剑独行（背影）
+    figure(d, 560, 1420, h=164, cloth=(58, 66, 78))
+    d.line([(600, 1300), (640, 1150)], fill=(150, 70, 56, 255), width=9)
+    d.line([(636, 1156), (664, 1146)], fill=(196, 180, 140, 255), width=6)
+    sp.caption(d, "答五陵太守", "〔唐〕王昌龄", ["仗剑行千里，", "微躯敢一言。", "曾为大梁客，", "不负信陵恩。"],
+               note="仗剑 · 大梁客", ink=(52, 44, 36), sub=(96, 84, 68), rule=(152, 134, 104))
+    return sp.save(img, os.path.join(OUT, "lesson128.png"))
+
+
+def scene129():
+    img, d = sp.canvas()
+    sp.vgrad(img, d, [(0.0, (222, 212, 194)), (0.30, (216, 204, 184)), (0.52, (176, 164, 148)), (1.0, (118, 112, 104))])
+    sp.ridges(d, 1000, [(920, (146, 138, 122), 44)])
+    ground(d, 1000, (166, 152, 128), (138, 126, 106), seed=1291)
+    # 高处（左侧山坡）人形背影
+    d.polygon([(0, 1000), (360, 960), (420, 1300), (0, 1340)], fill=(156, 146, 120, 255))
+    figure(d, 200, 1040, h=160, cloth=(64, 62, 70))
+    # 战场：远处城头残破、烽烟
+    d.rectangle([900, 880, 1200, 1000], fill=(118, 98, 80, 255))
+    d.polygon([(880, 880), (1220, 880), (1180, 856), (920, 856)], fill=(64, 52, 46, 255))
+    for x in range(910, 1200, 40):
+        d.rectangle([x, 852, x + 18, 880], fill=(64, 52, 46, 255))
+    random.seed(1292)
+    for cx, cy, r in [(1000, 740, 60), (1080, 690, 44), (1160, 740, 34)]:
+        d.ellipse([cx - r, cy - r, cx + r, cy + r * 0.7], fill=(150, 146, 140, 90))
+    # 故园菊：右前几丛
+    random.seed(1293)
+    for i in range(26):
+        x = random.randint(1080, 1300); y = random.randint(1080, 1700)
+        d.line([(x, y), (x + random.randint(-8, 8), y - random.randint(40, 80))], fill=(92, 110, 74, 230), width=4)
+        if i % 4 == 0:
+            d.ellipse([x - 12, y - 88, x + 12, y - 62], fill=(214, 176, 88, 235))
+    sp.caption(d, "行军九日思长安故园", "〔唐〕岑参", ["强欲登高去，", "无人送酒来。", "遥怜故园菊，", "应傍战场开。"],
+               note="登高 · 故园菊", ink=(54, 46, 38), sub=(98, 86, 70), rule=(154, 136, 106))
+    return sp.save(img, os.path.join(OUT, "lesson129.png"))
+
+
+def scene130():
+    img, d = sp.canvas()
+    sp.vgrad(img, d, [(0.0, (230, 216, 210)), (0.34, (224, 208, 202)), (0.56, (192, 174, 168)), (1.0, (134, 120, 116))])
+    ground(d, 1120, (176, 158, 148), (148, 132, 122), seed=1301)
+    # 建章宫墙（右）：花枝自墙内探出
+    d.rectangle([880, 960, 1328, 1120], fill=(142, 82, 74, 255))
+    d.rectangle([880, 900, 1328, 960], fill=(106, 62, 56, 255))
+    d.line([(1060, 1000), (1040, 760)], fill=(80, 66, 50, 255), width=14)
+    for ex, ey in [(940, 790), (1180, 770)]:
+        d.line([(1046, 860), (ex, ey)], fill=(80, 66, 50, 255), width=7)
+    random.seed(1302)
+    for bx, by, r, n in [(940, 780, 70, 16), (1180, 762, 66, 14), (1080, 730, 60, 12)]:
+        for i in range(n):
+            x = bx + random.randint(-r, r); y = by + random.randint(-r, r)
+            rr = random.randint(9, 13)
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(224, 168, 172) + (238,))
+    # 昭阳殿一角（左）：凤管声起，绘一执扇宫人背影
+    d.rectangle([40, 780, 420, 1120], fill=(120, 100, 84, 255))
+    d.polygon([(20, 780), (440, 780), (380, 742), (80, 742)], fill=(66, 54, 48, 255))
+    for x in (80, 170, 260, 350):
+        d.rectangle([x, 820, x + 26, 1100], fill=(98, 82, 66, 255))
+    figure(d, 300, 1300, h=170, cloth=(96, 88, 104))
+    d.ellipse([360, 1180, 440, 1260], fill=(232, 226, 210, 235))
+    sp.caption(d, "婕妤怨", "〔唐〕皇甫冉", ["花枝出建章，", "凤管发昭阳。", "借问承恩者，", "双蛾几许长。"],
+               note="昭阳 · 双蛾", ink=(56, 44, 44), sub=(102, 84, 82), rule=(158, 132, 130))
+    return sp.save(img, os.path.join(OUT, "lesson130.png"))
+
+
+def scene131():
+    img, d = sp.canvas()
+    sp.vgrad(img, d, [(0.0, (218, 228, 222)), (0.30, (210, 222, 214)), (0.52, (176, 190, 180)), (1.0, (116, 132, 122))])
+    sp.ridges(d, 1080, [(780, (124, 146, 128), 56)])
+    ground(d, 1080, (154, 172, 146), (126, 144, 124), seed=1311)
+    # 竹林：左右两丛高竹
+    def zhuzi(x0, n, top):
+        random.seed(1312)
+        for i in range(n):
+            x = x0 + random.randint(-60, 90)
+            h = random.randint(200, 300)
+            d.line([(x, 1500), (x + random.randint(-14, 8), 1500 - h)], fill=(78, 106, 72, 240), width=8)
+            for y in range(1500 - 60, 1500 - h, -54):
+                d.line([(x, y), (x - random.randint(26, 44), y - 16)], fill=(92, 122, 82, 225), width=5)
+                d.line([(x, y - 12), (x + random.randint(26, 44), y - 30)], fill=(92, 122, 82, 225), width=5)
+                for k in range(4):
+                    lx = x + random.randint(-46, 46); ly = y - random.randint(6, 46)
+                    d.ellipse([lx - 14, ly - 5, lx + 14, ly + 5], fill=(96, 128, 84, 210))
+    zhuzi(110, 16, 300); zhuzi(1160, 14, 290)
+    # 寺檐（中）：一檐一阶
+    d.polygon([(300, 900), (680, 900), (620, 856), (360, 856)], fill=(64, 54, 48, 255))
+    d.rectangle([380, 900, 600, 1010], fill=(126, 106, 86, 255))
+    d.rectangle([430, 1010, 550, 1120], fill=(70, 58, 50, 255))
+    random.seed(1313)
+    for i in range(3):
+        d.rectangle([300 + i * 4, 1120 + i * 26, 680 - i * 4, 1146 + i * 26], fill=(166, 170, 162, 255))
+    for x in range(316, 676, 26):
+        d.line([(x, 902), (x, 1006)], fill=(92, 76, 60, 210), width=3)
+    # 烟霞：几缕横带
+    for cy, a in [(660, 70), (712, 56), (764, 44)]:
+        d.ellipse([-80, cy, 1400, cy + 40], fill=(238, 240, 234, a))
+    sp.caption(d, "题竹林寺", "〔唐〕朱放", ["岁月人间促，", "烟霞此地多。", "殷勤竹林寺，", "更得几回过。"],
+               note="烟霞 · 竹林寺", ink=(44, 50, 44), sub=(86, 94, 86), rule=(130, 138, 130))
+    return sp.save(img, os.path.join(OUT, "lesson131.png"))
+
+
+def scene132():
+    img, d = sp.canvas()
+    sp.vgrad(img, d, [(0.0, (226, 208, 190)), (0.26, (218, 198, 178)), (0.46, (178, 158, 136)), (1.0, (110, 96, 84))])
+    sp.ridges(d, 860, [(820, (138, 122, 104), 36)])
+    # 沅湘：中景一条大江横陈
+    sp.water(d, 860, deep=(86, 92, 92), band=(150, 148, 140, 14), ripple=(168, 164, 152, 32), seed=1321)
+    # 前景：岸，自 1200 以下
+    ground(d, 1200, (158, 142, 118), (132, 118, 98), seed=1324)
+    # 三闾庙（左前）：檐脊、门
+    d.polygon([(60, 1330), (420, 1330), (372, 1286), (108, 1286)], fill=(62, 50, 44, 255))
+    d.rectangle([114, 1330, 368, 1470], fill=(132, 112, 92, 255))
+    d.rectangle([196, 1470, 290, 1600], fill=(70, 58, 50, 255))
+    for x in range(130, 362, 24):
+        d.line([(x, 1332), (x, 1468)], fill=(104, 86, 70, 200), width=3)
+    d.rectangle([196, 1258, 286, 1286], fill=(46, 38, 34, 255))
+    # 枫树林（右前）：深红团冠
+    random.seed(1322)
+    for k in range(3):
+        tx = 880 + k * 130; ty = 1420 + (k % 2) * 50
+        d.line([(tx, 1760), (tx + 6, ty)], fill=(66, 52, 40, 255), width=14)
+        for i in range(26):
+            x = tx + random.randint(-86, 86); y = ty + random.randint(-70, 60)
+            rr = random.randint(18, 30)
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=random.choice([(150, 66, 50), (138, 58, 46), (166, 80, 54)]) + (232,))
+    # 秋风：落叶横扫、江面风纹
+    random.seed(1323)
+    for i in range(26):
+        x = random.randint(500, 1300); y = random.randint(1000, 1400)
+        d.ellipse([x, y, x + 14, y + 8], fill=(176, 120, 78, 210))
+    # 日暮：低日
+    sp.moon(d, 300, 760, 54, halo=6, warm=(232, 190, 150))
+    sp.caption(d, "三闾庙", "〔唐〕戴叔伦", ["沅湘流不尽，", "屈子怨何深。", "日暮秋风起，", "萧萧枫树林。"],
+               note="沅湘 · 枫林", ink=(52, 42, 36), sub=(98, 84, 68), rule=(156, 134, 102))
+    return sp.save(img, os.path.join(OUT, "lesson132.png"))
+
+
 def montage(paths, out):
     thumbs = [Image.open(p).resize((336, 449)) for p in paths]
     rows = (len(thumbs) + 2) // 3
