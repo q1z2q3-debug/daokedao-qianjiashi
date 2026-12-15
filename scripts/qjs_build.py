@@ -24,11 +24,22 @@ VERSION = open(os.path.join(ROOT, "VERSION")).read().strip() or "0.1.0"
 def cn_num(n):
     if not n:
         return "〇"
-    if n <= 10:
-        return "一二三四五六七八九十"[n - 1]
-    if n < 20:
-        return "十" + (CN[n % 10] if n % 10 else "")
-    return CN[n // 10] + "十" + (CN[n % 10] if n % 10 else "")
+    if n < 100:
+        if n <= 10:
+            return "一二三四五六七八九十"[n - 1]
+        if n < 20:
+            return "十" + (CN[n % 10] if n % 10 else "")
+        return CN[n // 10] + "十" + (CN[n % 10] if n % 10 else "")
+    # 100 以上：一课一号，续卷一 097 起也走这里
+    s = CN[n // 100] + "百"
+    r = n % 100
+    if not r:
+        return s
+    if r < 10:
+        return s + "零" + CN[r]
+    if r < 20:
+        return s + "一十" + (CN[r % 10] if r % 10 else "")
+    return s + CN[r // 10] + "十" + (CN[r % 10] if r % 10 else "")
 
 
 def load():
@@ -372,7 +383,7 @@ def mulu_html(lessons):
 <body><div class="page">
 <div class="top"><span>{BOOK}</span><span>目录</span></div>
 <h1>目 录</h1>
-<div class="byline">卷一 七绝 · 已刊 {len(lessons)} 课</div>
+<div class="byline">卷一 七绝 {len([d for d in lessons if d["no"] <= 96]):03d} 课 · 卷二 五绝 {len([d for d in lessons if d["no"] > 96]):03d} 课</div>
 
 <div class="qbar">
   <input id="q" type="search" class="qin" placeholder="查诗题、诗人、诗句或课号：春 ／ 朱熹 ／ 12 ／ 第12课" autocomplete="off" aria-label="查询目录">
