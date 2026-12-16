@@ -4,7 +4,7 @@
 
 - 读本：https://q1z2q3-debug.github.io/daokedao-qianjiashi/
 - 目录：https://q1z2q3-debug.github.io/daokedao-qianjiashi/mulu.html
-- 安卓离线包：https://github.com/q1z2q3-debug/daokedao-qianjiashi/releases/download/apk-v0.1.24/daokedao-qianjiashi-v0.1.24.apk （41.2 MB，断网可读，零权限）
+- 安卓离线包：https://github.com/q1z2q3-debug/daokedao-qianjiashi/releases/download/apk-v0.1.25/daokedao-qianjiashi-v0.1.25.apk （41.2 MB，断网可读，零权限）
 
 ## 体例
 
@@ -15,8 +15,8 @@
 3. **儿童版**：这一课在说什么／今天做三件／认三个字；
 4. **书法栏**：两字田字格，页内内联矢量，字形取内嵌楷体子集；
 5. **主图**：1328×1776 竖幅，`scripts/scene_qjs.py`；
-6. **跟读音轨**：`docs/audio/lessonNNN.mp3`，147 课齐备（v0.1.24，卷三 136–147 十二课），课页 base64 内嵌，手机端可离线播放。
-7. **安卓离线包**：`dist/daokedao-qianjiashi-v0.1.24.apk`，147 课页＋主图＋音轨全内嵌，`com.runze.daokedaoqianjiashi`，minSdk 21，零权限。
+6. **跟读音轨**：`docs/audio/lessonNNN.mp3`，159 课齐备（v0.1.25，卷三 136–159 二十四课），课页 base64 内嵌，手机端可离线播放。
+7. **安卓离线包**：`dist/daokedao-qianjiashi-v0.1.25.apk`，159 课页＋主图＋音轨全内嵌，`com.runze.daokedaoqianjiashi`，minSdk 21，零权限。
 
 ## 卷次
 
@@ -47,6 +47,8 @@
 | 卷二 五绝（七） | 133–135 | 已刊（易水送别、别卢秦卿、答人）· 卷二终 |
 | 卷三 七律（一） | 136–141 | 已刊（早朝大明宫、和贾舍人早朝三首、上元应制二首） |
 | 卷三 七律（二） | 142–147 | 已刊（侍宴、答丁元珍、插花吟、寓意、寒食、清明） |
+| 卷三 七律（三） | 148–153 | 已刊（郊行即事、秋千、曲江二首、黄鹤楼、旅怀） |
+| 卷三 七律（四） | 154–159 | 已刊（答李儋、江村、夏日、辋川积雨、新竹、夏夜宿表兄话旧） |
 
 ## 构建
 
