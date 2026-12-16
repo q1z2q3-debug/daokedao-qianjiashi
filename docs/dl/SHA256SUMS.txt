@@ -1,1 +1,1 @@
-b512439c76f4aa17898f8b075bab0f161dbe5cce34c57b03599f115c84b78ee6  daokedao-qianjiashi-v0.1.23.apk
+0b7f6d48496aa37a7b02197c276fdf630b90ad5ba169936d2819e3fe700a518f  daokedao-qianjiashi-v0.1.24.apk

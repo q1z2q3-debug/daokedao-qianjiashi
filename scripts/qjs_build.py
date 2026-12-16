@@ -368,7 +368,7 @@ def mulu_html(lessons):
         poem = "".join(d["lines"])
         py = " ".join(y for _, line in [py_line(x) for x in d["lines"]] for y in line)
         rows.append(
-            f'<tr data-no="{d["no"]}" data-kind="qijue" data-sec="{d["sec"]}" '
+            f'<tr data-no="{d["no"]}" data-kind="{"qijue" if d["no"] <= 96 else ("wujue" if d["no"] <= 135 else "qilv")}" data-sec="{d["sec"]}" '
             f'data-ac="{d["author"]}" data-poem="{poem}" data-py="{py}" data-t="{d["title"]}">'
             f'<td class="c-no">{d["no"]:03d}</td>'
             f'<td class="c-title"><a href="lesson{d["no"]:03d}.html">{d["title"]}</a></td>'
@@ -383,7 +383,7 @@ def mulu_html(lessons):
 <body><div class="page">
 <div class="top"><span>{BOOK}</span><span>目录</span></div>
 <h1>目 录</h1>
-<div class="byline">卷一 七绝 {len([d for d in lessons if d["no"] <= 96]):03d} 课 · 卷二 五绝 {len([d for d in lessons if d["no"] > 96]):03d} 课</div>
+<div class="byline">卷一 七绝 {len([d for d in lessons if d["no"] <= 96]):03d} 课 · 卷二 五绝 {len([d for d in lessons if 96 < d["no"] <= 135]):03d} 课 · 卷三 七律 {len([d for d in lessons if d["no"] > 135]):03d} 课</div>
 
 <div class="qbar">
   <input id="q" type="search" class="qin" placeholder="查诗题、诗人、诗句或课号：春 ／ 朱熹 ／ 12 ／ 第12课" autocomplete="off" aria-label="查询目录">

@@ -215,15 +215,15 @@ def lantern(d, lx, ly, warm=(255, 206, 110)):
 
 def caption(d, title, author, lines, note=None,
             title_xy=(92, 152), ink=(236, 228, 206), sub=(206, 196, 172),
-            rule=(206, 170, 96)):
-    """题款：诗题散排、作者、金线、四句诗、右下小注。"""
-    f1, f2, f3 = font(52), font(34), font(30)
+            rule=(206, 170, 96), f2size=34, gap=48):
+    """题款：诗题散排、作者、金线、诗句、右下小注。八句诗传 f2size=30、gap=42。"""
+    f1, f2, f3 = font(52), font(f2size), font(30)
     d.text(title_xy, " ".join(title), font=f1, fill=ink + (240,))
     d.text((title_xy[0] + 4, title_xy[1] + 70), author, font=f3, fill=sub + (225,))
     ly = title_xy[1] + 124
     d.line([(title_xy[0] + 4, ly), (title_xy[0] + 158, ly)], fill=rule + (200,), width=3)
     for i, line in enumerate(lines):
-        d.text((title_xy[0] + 4, ly + 24 + i * 48), line, font=f2, fill=ink + (225,))
+        d.text((title_xy[0] + 4, ly + 22 + i * gap), line, font=f2, fill=ink + (225,))
     if note:
         d.text((1100, 1640), note, font=f3, fill=(190, 182, 164, 190))
 
