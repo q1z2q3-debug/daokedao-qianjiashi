@@ -4,7 +4,7 @@
 
 - 读本：https://q1z2q3-debug.github.io/daokedao-qianjiashi/
 - 目录：https://q1z2q3-debug.github.io/daokedao-qianjiashi/mulu.html
-- 安卓离线包：https://github.com/q1z2q3-debug/daokedao-qianjiashi/releases/download/apk-v0.1.28/daokedao-qianjiashi-v0.1.28.apk （41.2 MB，断网可读，零权限）
+- 安卓离线包：https://github.com/q1z2q3-debug/daokedao-qianjiashi/releases/download/apk-v0.1.29/daokedao-qianjiashi-v0.1.29.apk （76.6 MB，断网可读，零权限）
 
 ## 体例
 
@@ -15,8 +15,8 @@
 3. **儿童版**：这一课在说什么／今天做三件／认三个字；
 4. **书法栏**：两字田字格，页内内联矢量，字形取内嵌楷体子集；
 5. **主图**：1328×1776 竖幅，`scripts/scene_qjs.py`；
-6. **跟读音轨**：`docs/audio/lessonNNN.mp3`，193 课齐备（v0.1.28，卷四 182–193 十二课），课页 base64 内嵌，手机端可离线播放。
-7. **安卓离线包**：`dist/daokedao-qianjiashi-v0.1.28.apk`，193 课页＋主图＋音轨全内嵌，`com.runze.daokedaoqianjiashi`，minSdk 21，零权限。
+6. **跟读音轨**：`docs/audio/lessonNNN.mp3`，205 课齐备（v0.1.29，卷四至 205），课页 base64 内嵌，手机端可离线播放。
+7. **安卓离线包**：`dist/daokedao-qianjiashi-v0.1.29.apk`，205 课页＋主图＋音轨全内嵌，`com.runze.daokedaoqianjiashi`，minSdk 21，零权限。
 
 ## 卷次
 
@@ -54,6 +54,7 @@
 | 卷三 七律（七） | 172–176 | 已刊（闻笛、冬景、冬至、梅花、左迁至蓝关示侄孙湘） |
 | 卷三 七律（八） | 177–181 | 已刊（干戈、归隐、时世行、送天师、送毛伯温）· 卷三终 |
 | 卷四 五律（一） | 182–193 | 已刊（幸蜀回至剑门、和晋陵陆丞早春游望、蓬莱三殿侍宴、春夜别友人、长宁公主东庄侍宴、丽正殿书院赐宴、送友人、送友人入蜀、次北固山下、苏氏别业、春宿左省、题玄武禅师屋壁） |
+| 卷四 五律（二） | 194–205 | 已刊（终南山、登总持阁、寄左省杜拾遗、登兖州城楼、杜少府之任蜀州、送崔融、扈从登封途中作、题义公禅房、醉后赠张旭、玉台观、观李固言、旅夜书怀） |
 
 ## 构建
 
